@@ -160,7 +160,7 @@ function Imprimir() {
           O plano inteiro num livreto pequeno (meia folha A4), para guardar dentro da Bíblia e marcar com caneta cada dia lido.
         </p>
         <a
-          href="/plano-livreto.pdf"
+          href="/plano-livreto.pdf?v=2"
           target="_blank"
           rel="noopener"
           className="block w-full rounded-2xl bg-agua px-5 py-4 text-center text-lg font-semibold text-white shadow-md hover:bg-agua-escura"
