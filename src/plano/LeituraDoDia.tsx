@@ -1,17 +1,23 @@
-import { diaDeHoje } from './datas'
+import { ANO, diaDeHoje } from './datas'
 import { alternarDia, useLidos } from './progresso'
 import { Leituras, podeMarcar } from './PlanoLeitura'
 
 /** Quadrinho "Leitura bíblica do dia" que aparece embaixo do devocional. */
-export function LeituraDoDia({ dia, aoAbrirPlano }: { dia: number; aoAbrirPlano: () => void }) {
+export function LeituraDoDia({ dia: diaDoDevocional, aoAbrirPlano }: { dia: number; aoAbrirPlano: () => void }) {
   const lidos = useLidos()
+  const hoje = diaDeHoje()
+  // Antes do plano começar, mostra o primeiro dia (e não o dia do ano do devocional).
+  const antesDoInicio = hoje < 1
+  const dia = antesDoInicio ? 1 : diaDoDevocional
   const lido = lidos.has(dia)
-  const liberado = podeMarcar(dia, diaDeHoje())
+  const liberado = podeMarcar(dia, hoje)
 
   return (
     <section className="plano mb-8 rounded-3xl border border-agua/25 p-5 sm:p-6 shadow-sm" aria-label="Leitura bíblica do dia">
       <p className="text-center text-sm font-black uppercase tracking-widest text-agua-escura">📖 Leitura bíblica do dia</p>
-      <p className="mb-4 text-center text-sm text-plano-suave">Plano de Leitura · dia {dia}</p>
+      <p className="mb-4 text-center text-sm text-plano-suave">
+        {antesDoInicio ? `Começa em 1º de janeiro de ${ANO} · dia 1` : `Plano de Leitura · dia ${dia}`}
+      </p>
       <Leituras dia={dia} />
       <button
         onClick={() => alternarDia(dia)}
