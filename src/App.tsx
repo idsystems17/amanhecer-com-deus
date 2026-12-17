@@ -1029,23 +1029,23 @@ const [showInstallHelp, setShowInstallHelp] = useState(false);
         <>
         
         {/* UPPER TOOLBAR (PREV/NEXT BUTTONS & SYSTEM PREFERENCES WITH GEAR ICON) */}
-        <div className="flex items-center justify-between gap-1.5 sm:gap-3 mb-6 bg-stone-100/70 dark:bg-zinc-900/70 p-2 sm:p-3 rounded-2xl border border-stone-200/50 flex-wrap sm:flex-nowrap">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3 mb-6 bg-stone-100/70 dark:bg-zinc-900/70 p-2 sm:p-3 rounded-2xl border border-stone-200/50">
           
-          <div className="flex items-center gap-1 shrink-0">
+          <div className="flex items-center gap-1 w-full sm:w-auto sm:shrink-0">
             <button
               onClick={() => setSelectedDay(prev => Math.max(1, prev - 1))}
               disabled={selectedDay === 1}
-              className="px-2.5 sm:px-4 py-2 bg-white dark:bg-zinc-800 border rounded-xl hover:bg-stone-50 dark:hover:bg-zinc-700 disabled:opacity-30 font-bold text-[11px] sm:text-xs flex items-center gap-1 shrink-0 min-h-[44px]"
+              className="flex-1 sm:flex-none justify-center px-2.5 sm:px-4 py-2 bg-white dark:bg-zinc-800 border rounded-xl hover:bg-stone-50 dark:hover:bg-zinc-700 disabled:opacity-30 font-bold text-sm sm:text-xs flex items-center gap-1 shrink-0 min-h-[48px] sm:min-h-[44px]"
               title="Devocional Anterior"
             >
               <ChevronLeft className="w-3.5 h-3.5 text-amber-700" />
               <span>Anterior</span>
             </button>
-            <span className="text-[11px] sm:text-xs font-bold px-1 sm:px-2 font-serif text-stone-600 dark:text-stone-300 min-w-[52px] text-center">{dateInfo.day} {dateInfo.monthLabel.slice(0, 3)}</span>
+            <span className="text-sm sm:text-xs font-bold px-1 sm:px-2 font-serif text-stone-600 dark:text-stone-300 min-w-[52px] text-center">{dateInfo.day} {dateInfo.monthLabel.slice(0, 3)}</span>
             <button
               onClick={() => setSelectedDay(prev => Math.min(365, prev + 1))}
               disabled={selectedDay === 365}
-              className="px-2.5 sm:px-4 py-2 bg-white dark:bg-zinc-800 border rounded-xl hover:bg-stone-50 dark:hover:bg-zinc-700 disabled:opacity-30 font-bold text-[11px] sm:text-xs flex items-center gap-1 shrink-0 min-h-[44px]"
+              className="flex-1 sm:flex-none justify-center px-2.5 sm:px-4 py-2 bg-white dark:bg-zinc-800 border rounded-xl hover:bg-stone-50 dark:hover:bg-zinc-700 disabled:opacity-30 font-bold text-sm sm:text-xs flex items-center gap-1 shrink-0 min-h-[48px] sm:min-h-[44px]"
               title="Próxima Devocional"
             >
               <span>Próximo</span>
@@ -1053,7 +1053,7 @@ const [showInstallHelp, setShowInstallHelp] = useState(false);
             </button>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center justify-center sm:justify-end gap-2 sm:gap-1.5 w-full sm:w-auto">
             {/* Pastor Edit Button — só aparece pra quem já é admin */}
             {isAdmin && (
               <button
@@ -1068,7 +1068,7 @@ const [showInstallHelp, setShowInstallHelp] = useState(false);
 
             <button
               onClick={handleShare}
-              className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center bg-white dark:bg-zinc-850 hover:bg-amber-50 rounded-xl border transition shrink-0"
+              className="w-12 h-12 sm:w-11 sm:h-11 flex items-center justify-center bg-white dark:bg-zinc-850 hover:bg-amber-50 rounded-xl border transition shrink-0"
               title="Compartilhar mensagem"
             >
               <Share2 className="w-4 h-4 text-stone-600 dark:text-stone-300" />
@@ -1078,17 +1078,17 @@ const [showInstallHelp, setShowInstallHelp] = useState(false);
             {!currentUser && (
               <button
                 onClick={openLoginModal}
-                className="min-h-[44px] px-4 sm:px-6 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 border-2 border-[#4e3629] dark:border-amber-700 rounded-xl transition shrink-0 flex items-center gap-2 font-bold text-[11px] sm:text-xs text-amber-900 dark:text-amber-200"
+                className="flex-1 sm:flex-none justify-center min-h-[52px] sm:min-h-[44px] px-4 sm:px-6 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 border-2 border-[#4e3629] dark:border-amber-700 rounded-xl transition flex items-center gap-2 font-black text-lg sm:text-xs text-amber-900 dark:text-amber-200"
                 title="Entrar com nome e senha para salvar seu progresso em todos os aparelhos"
               >
-                <User className="w-4 h-4 text-amber-700 shrink-0" />
+                <User className="w-5 h-5 sm:w-4 sm:h-4 text-amber-700 shrink-0" />
                 <span>Entrar</span>
               </button>
             )}
 
             <button
               onClick={() => setShowSettingsDrawer(true)}
-              className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center bg-[#4e3629] text-white hover:bg-stone-850 rounded-xl transition shrink-0"
+              className="w-12 h-12 sm:w-11 sm:h-11 flex items-center justify-center bg-[#4e3629] text-white hover:bg-stone-850 rounded-xl transition shrink-0"
               title="Ajustes de Letra e Voz (Engrenagem)"
             >
               <Settings className="w-4 h-4 text-white" />
