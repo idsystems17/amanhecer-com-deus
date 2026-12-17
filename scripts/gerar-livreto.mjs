@@ -100,12 +100,13 @@ body { font-family: Arial, Helvetica, sans-serif; color: #1a1a1a; -webkit-print-
 .pag { width: 148.5mm; height: 210mm; padding: 10mm 9mm; position: relative; overflow: hidden; }
 h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; }
 
-.capa { background: ${VERMELHO}; color: #fff; text-align: center; padding-top: 22mm; }
-.capa .aro { width: 44mm; height: 44mm; margin: 0 auto; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 2mm rgba(255,255,255,.25); }
+.capa { background: #fff; color: ${VERMELHO}; text-align: center; padding-top: 22mm; }
+.capa::before { content: ''; position: absolute; inset: 7mm; border: .6mm solid ${VERMELHO}; border-radius: 3mm; }
+.capa .aro { width: 44mm; height: 44mm; margin: 0 auto; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 .6mm ${VERMELHO}; }
 .capa .aro img { width: 40mm; height: 40mm; object-fit: cover; border-radius: 50%; }
-.capa .sobre { margin-top: 12mm; font-size: 10pt; letter-spacing: .3em; text-transform: uppercase; opacity: .9; }
+.capa .sobre { margin-top: 12mm; font-size: 10pt; letter-spacing: .3em; text-transform: uppercase; }
 .capa h1 { margin-top: 4mm; font-size: 30pt; line-height: 1.1; }
-.capa .ano { font-family: Georgia, serif; font-size: 26pt; letter-spacing: .35em; margin-top: 4mm; color: #f6d9c5; }
+.capa .ano { font-family: Georgia, serif; font-size: 26pt; letter-spacing: .35em; margin-top: 4mm; color: #b26c47; }
 .capa .frase { margin-top: 5mm; font-size: 13pt; font-style: italic; }
 .capa .nome { position: absolute; left: 0; right: 0; bottom: 30mm; font-size: 11pt; }
 .capa .igreja { position: absolute; left: 0; right: 0; bottom: 15mm; font-size: 10pt; letter-spacing: .2em; text-transform: uppercase; }

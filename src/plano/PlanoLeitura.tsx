@@ -83,7 +83,7 @@ export function Leituras({ dia }: { dia: number }) {
 
 function Linha({ rotulo, tipo, texto, versao }: { rotulo: string; tipo: 'at' | 'nt' | 'poesia'; texto: string; versao: Parameters<typeof linkLeitura>[1] }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white/70 px-4 py-3">
+    <div className="flex flex-col items-start gap-2 rounded-2xl bg-white/70 px-4 py-3">
       <span className="text-xs font-bold uppercase tracking-wider text-plano-suave">{rotulo}</span>
       <Etiqueta tipo={tipo} href={linkLeitura(texto, versao)}>
         {texto}
