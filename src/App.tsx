@@ -42,6 +42,9 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { getDevotionalForDay, getDayOfYear } from './data/devotionals';
+import { PlanoLeitura } from './plano/PlanoLeitura';
+import { LeituraDoDia } from './plano/LeituraDoDia';
+import { assinarLidos, juntarLidos, listaDeLidos } from './plano/progresso';
 import { AccessibilitySettings, UserSettings, Devotional, PrayerRequest } from './types';
 
 // Firebase Integrations
@@ -105,6 +108,11 @@ export default function App() {
   // States configuration
   const [selectedDay, setSelectedDay] = useState<number>(currentDayNum);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+  const [secao, setSecao] = useState<'devocional' | 'plano'>('devocional');
+  const abrirSecao = (nova: 'devocional' | 'plano') => {
+    setSecao(nova);
+    window.scrollTo(0, 0);
+  };
   const [isPlaying, setIsPlaying] = useState(false);
   const [showSettingsDrawer, setShowSettingsDrawer] = useState(false);
   const [simulatedNotificationSent, setSimulatedNotificationSent] = useState(false);
@@ -271,7 +279,8 @@ const [showInstallHelp, setShowInstallHelp] = useState(false);
         if (!isMounted) return;
 
         if (memberDocSnap.exists()) {
-          const cloud = memberDocSnap.data() as { readDays?: number[]; starredDays?: number[] };
+          const cloud = memberDocSnap.data() as { readDays?: number[]; starredDays?: number[]; planDays?: number[] };
+          juntarLidos(cloud.planDays);
           const local = userSettingsRef.current;
           setUserSettings({
             ...local,
@@ -279,6 +288,8 @@ const [showInstallHelp, setShowInstallHelp] = useState(false);
             starredDays: Array.from(new Set([...(cloud.starredDays || []), ...local.starredDays])),
           });
         }
+        // Plano de Leitura: manda para a nuvem o que já estava marcado neste aparelho.
+        await setDoc(memberDocRef, { planDays: listaDeLidos() }, { merge: true });
       } catch (err) {
         console.warn('Erro ao sincronizar progresso do membro:', err);
       } finally {
@@ -290,6 +301,17 @@ const [showInstallHelp, setShowInstallHelp] = useState(false);
     return () => {
       isMounted = false;
     };
+  }, [member]);
+
+  // Plano de Leitura: cada dia marcado também vai para a conta do membro.
+  useEffect(() => {
+    if (!member) return;
+    const memberDocRef = doc(db, 'members', member.loginId);
+    return assinarLidos(() => {
+      setDoc(memberDocRef, { planDays: listaDeLidos() }, { merge: true }).catch((err) => {
+        console.warn('Erro ao salvar o plano de leitura na nuvem:', err);
+      });
+    });
   }, [member]);
 
   // Fetch devotional for selectedDay, either from Firestore (if customized) or from local mock structure
@@ -977,8 +999,34 @@ const [showInstallHelp, setShowInstallHelp] = useState(false);
         </div>
       </header>
 
+      {/* DEVOCIONAL x PLANO DE LEITURA: dois botões grandes, fáceis de achar */}
+      <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 pt-4">
+        <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-stone-100 dark:bg-zinc-900 border border-stone-200/70 dark:border-zinc-800" role="tablist" aria-label="Escolha o que ler">
+          <button
+            role="tab"
+            aria-selected={secao === 'devocional'}
+            onClick={() => abrirSecao('devocional')}
+            className={`min-h-[56px] rounded-xl font-black text-base sm:text-lg transition flex items-center justify-center gap-2 ${secao === 'devocional' ? 'bg-[#4e3629] text-white shadow-md' : 'text-[#4e3629] dark:text-amber-100'}`}
+          >
+            ☀️ Devocional
+          </button>
+          <button
+            role="tab"
+            aria-selected={secao === 'plano'}
+            onClick={() => abrirSecao('plano')}
+            className={`min-h-[56px] rounded-xl font-black text-base sm:text-lg transition flex items-center justify-center gap-2 ${secao === 'plano' ? 'bg-agua text-white shadow-md' : 'text-agua-escura dark:text-teal-200'}`}
+          >
+            📖 Plano de Leitura
+          </button>
+        </div>
+      </div>
+
       {/* CORE CONTENT BLOCK (DEVOTIONAL TEXT IMMEDIATELY VISIBLE AND INTERACTIVE) */}
       <main className="w-full max-w-3xl mx-auto px-4 sm:px-6 py-6 flex-1 flex flex-col pointer-events-auto">
+        {secao === 'plano' ? (
+          <PlanoLeitura tamanho={accessibility.fontSize} />
+        ) : (
+        <>
         
         {/* UPPER TOOLBAR (PREV/NEXT BUTTONS & SYSTEM PREFERENCES WITH GEAR ICON) */}
         <div className="flex items-center justify-between gap-1.5 sm:gap-3 mb-6 bg-stone-100/70 dark:bg-zinc-900/70 p-2 sm:p-3 rounded-2xl border border-stone-200/50 flex-wrap sm:flex-nowrap">
@@ -1392,6 +1440,9 @@ const [showInstallHelp, setShowInstallHelp] = useState(false);
 
         </div>
 
+        {/* PLANO DE LEITURA: leitura bíblica do mesmo dia do devocional */}
+        <LeituraDoDia dia={selectedDay} aoAbrirPlano={() => abrirSecao('plano')} />
+
         {/* PRAYER REQUEST CARD */}
         <div className="bg-white dark:bg-zinc-900 rounded-3xl border border-[#E5E3DF] dark:border-zinc-800 p-6 sm:p-8 shadow-sm mb-8 space-y-4">
           <h3 className="text-sm font-sans font-black uppercase tracking-widest text-[#B45309] text-center">
@@ -1643,6 +1694,8 @@ const [showInstallHelp, setShowInstallHelp] = useState(false);
           )}
         </div>
 
+        </>
+        )}
       </main>
 
       {/* PRAYER REQUEST FORM MODAL */}

@@ -81,11 +81,12 @@ service cloud.firestore {
 
     // Schema validation for a member account (nome + senha de 4 dígitos, sem e-mail)
     function isValidMember(data) {
-      return data.keys().hasOnly(['name', 'pinHash', 'readDays', 'starredDays'])
+      return data.keys().hasOnly(['name', 'pinHash', 'readDays', 'starredDays', 'planDays'])
         && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
         && data.pinHash is string && data.pinHash.size() == 64
         && data.readDays is list && data.readDays.size() <= 365
-        && data.starredDays is list && data.starredDays.size() <= 365;
+        && data.starredDays is list && data.starredDays.size() <= 365
+        && (!('planDays' in data) || (data.planDays is list && data.planDays.size() <= 366));
     }
 
     // Per-member reading progress (Marcar como Lido / Favoritos), synced across devices by name + PIN.

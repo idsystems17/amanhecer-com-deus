@@ -164,6 +164,7 @@ export interface MemberRecord {
   pinHash: string;
   readDays: number[];
   starredDays: number[];
+  planDays?: number[];
 }
 
 export type MemberLoginResult =
@@ -206,6 +207,7 @@ export async function resetMemberPin(name: string, newPin: string): Promise<{ lo
     pinHash,
     readDays: previous?.readDays || [],
     starredDays: previous?.starredDays || [],
+    ...(previous?.planDays ? { planDays: previous.planDays } : {}),
   };
   await setDoc(memberRef, member);
   return { loginId, member };

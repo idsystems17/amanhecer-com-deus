@@ -9,6 +9,15 @@
   
   --color-brand-cappuccino: #4a3e3d;
   --color-brand-cream: #fbfbf8;
+
+  /* Plano de Leitura: degradê verde-água (escolhido no AR Board de 17/12/2026) */
+  --color-agua: #1f7a72;
+  --color-agua-escura: #155c56;
+  --color-pessego: #e8a05c;
+  --color-pessego-escuro: #a35d1c;
+  --color-mar: #2f6690;
+  --color-plano-tinta: #123f3b;
+  --color-plano-suave: #4a6864;
 }
 
 /* Custom Accessibility & high contrast styles */
@@ -36,4 +45,22 @@
 /* Modo fonte sans: sobrescreve font-serif quando ativo */
 .font-sans-override .font-serif {
   font-family: var(--font-sans) !important;
+}
+
+/* ---------- Plano de Leitura ---------- */
+.plano {
+  color: var(--color-plano-tinta);
+  background: linear-gradient(180deg, #dcf1ec 0%, #fdeedd 100%);
+}
+.plano .vidro {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 1.25rem;
+  box-shadow: 0 6px 22px rgba(18, 63, 59, 0.08);
+}
+.plano .titulo {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums;
 }
